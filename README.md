@@ -36,6 +36,16 @@ OUTPUT_DIR=/tmp/out python3 main.py   # 本地测试：写到指定目录
 - 输出与 `candidates.md` 里的 C19、`FINAL.md` 里的定稿全文逐字一致。
 - 程序内含门槛自检：字符数不在 1–700 内或全空白时退出码 1、不写文件。
 
+### 改进记录（2026-12-10 23:48，improver 改动）
+
+改动内容（只改代码结构，信的文字一字未动）：
+- `main.py` 的 `LETTER` 单一长常量拆成四段段落常量（`_PARA_REVERSAL`、`_PARA_LESSON`、`_PARA_SKILL`、`_PARA_CLOSE`），每段上方加注释说明它对应哪条评委标准；四段无分隔符拼接即为原定稿全文。
+- 长度门槛自检从 `main()` 里抽成独立函数 `check_letter(text)`，返回错误信息或 `None`，`main()` 只负责判断和退出。
+
+改前改后验证：
+- 改前运行（`OUTPUT_DIR=/tmp/out`）：672 字符、678 字节，sha256 `587e69bb39c78a2581f2cad626378b0ccd62d233fe6484584ced8ef024a6e1f8`。
+- 改后运行（`OUTPUT_DIR=/tmp/out2`）：672 字符、678 字节，sha256 同上；`cmp` 对比两份输出逐字节一致。
+
 ## 文件
 
 - `main.py` — 程序本体
